@@ -2135,7 +2135,7 @@ const faqs = [
 
 
 <a
-  href="https://mountain-view-web-omega.vercel.app/"
+  href="https://test.vasrestoran.com/"
   className="trial-download-button"
   target="_blank"
   rel="noopener noreferrer"
