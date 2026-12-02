@@ -30,6 +30,41 @@ import {
 // UBACI SVOJ LOGO OVDJE
 import logo from "./assets/LOGO_FINAL.webp";
 
+const phoneCountries = [
+  { code: "AL", name: "Albanija", dial: "+355", flag: "🇦🇱" },
+  { code: "AT", name: "Austrija", dial: "+43", flag: "🇦🇹" },
+  { code: "BE", name: "Belgija", dial: "+32", flag: "🇧🇪" },
+  { code: "BA", name: "Bosna i Hercegovina", dial: "+387", flag: "🇧🇦" },
+  { code: "BG", name: "Bugarska", dial: "+359", flag: "🇧🇬" },
+  { code: "ME", name: "Crna Gora", dial: "+382", flag: "🇲🇪" },
+  { code: "CZ", name: "Češka", dial: "+420", flag: "🇨🇿" },
+  { code: "DK", name: "Danska", dial: "+45", flag: "🇩🇰" },
+  { code: "FI", name: "Finska", dial: "+358", flag: "🇫🇮" },
+  { code: "FR", name: "Francuska", dial: "+33", flag: "🇫🇷" },
+  { code: "DE", name: "Njemačka", dial: "+49", flag: "🇩🇪" },
+  { code: "GR", name: "Grčka", dial: "+30", flag: "🇬🇷" },
+  { code: "HR", name: "Hrvatska", dial: "+385", flag: "🇭🇷" },
+  { code: "HU", name: "Mađarska", dial: "+36", flag: "🇭🇺" },
+  { code: "IE", name: "Irska", dial: "+353", flag: "🇮🇪" },
+  { code: "IT", name: "Italija", dial: "+39", flag: "🇮🇹" },
+  { code: "LU", name: "Luksemburg", dial: "+352", flag: "🇱🇺" },
+  { code: "MK", name: "Sjeverna Makedonija", dial: "+389", flag: "🇲🇰" },
+  { code: "NL", name: "Nizozemska", dial: "+31", flag: "🇳🇱" },
+  { code: "NO", name: "Norveška", dial: "+47", flag: "🇳🇴" },
+  { code: "PL", name: "Poljska", dial: "+48", flag: "🇵🇱" },
+  { code: "PT", name: "Portugal", dial: "+351", flag: "🇵🇹" },
+  { code: "RO", name: "Rumunija", dial: "+40", flag: "🇷🇴" },
+  { code: "RS", name: "Srbija", dial: "+381", flag: "🇷🇸" },
+  { code: "SK", name: "Slovačka", dial: "+421", flag: "🇸🇰" },
+  { code: "SI", name: "Slovenija", dial: "+386", flag: "🇸🇮" },
+  { code: "ES", name: "Španija", dial: "+34", flag: "🇪🇸" },
+  { code: "SE", name: "Švedska", dial: "+46", flag: "🇸🇪" },
+  { code: "CH", name: "Švicarska", dial: "+41", flag: "🇨🇭" },
+  { code: "TR", name: "Turska", dial: "+90", flag: "🇹🇷" },
+  { code: "GB", name: "Ujedinjeno Kraljevstvo", dial: "+44", flag: "🇬🇧" },
+  { code: "US", name: "Sjedinjene Američke Države", dial: "+1", flag: "🇺🇸" },
+];
+
 function App() {
   const [activeSection, setActiveSection] = useState("pocetna");
 const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -97,11 +132,26 @@ const sections = [
 const auth = getAuth();
 
 const [phone, setPhone] = useState("");
+const [phoneCountry, setPhoneCountry] = useState("BA");
+const [isCountryMenuOpen, setIsCountryMenuOpen] = useState(false);
 const [info, setInfo] = useState("");
 const [sent, setSent] = useState(false);
 const [sent1, setSent1] = useState(false);
 
 const [isTrialOpen, setIsTrialOpen] = useState(false);
+
+useEffect(() => {
+  const controller = new AbortController();
+  fetch("https://ipapi.co/json/", { signal: controller.signal })
+    .then((response) => response.ok ? response.json() : null)
+    .then((location) => {
+      if (location?.country_code && phoneCountries.some((country) => country.code === location.country_code)) {
+        setPhoneCountry(location.country_code);
+      }
+    })
+    .catch(() => {});
+  return () => controller.abort();
+}, []);
 
 
 
@@ -328,10 +378,16 @@ const handleSubmit1 = async () => {
   }
 
   try {
+    const selectedCountry = phoneCountries.find((country) => country.code === phoneCountry) || phoneCountries[0];
+    const localNumber = phone.trim();
+    const internationalNumber = localNumber.startsWith("+")
+      ? localNumber
+      : `${selectedCountry.dial} ${localNumber}`;
     const newRequestRef = push(ref(db, "PRIJAVE"));
 
     await set(newRequestRef, {
-      phone: phone.trim(),
+      phone: internationalNumber,
+      phoneCountry: selectedCountry.code,
       info: info.trim(),
       timestamp: Date.now(),
     });
@@ -2054,17 +2110,60 @@ const faqs = [
               Broj telefona
             </label>
 
-            <input
-              type="tel"
-              placeholder="Broj telefona"
-              value={phone}
-              autoComplete="tel"
-              inputMode="tel"
-              onChange={(e) => {
-                const value = e.target.value.replace(/[^\d+]/g, "");
-                setPhone(value);
-              }}
-            />
+            <div className="trial-phone-field">
+              <div className="trial-country-picker">
+                <button
+                  type="button"
+                  className="trial-country-trigger"
+                  aria-label={`Država i pozivni broj: ${phoneCountries.find((country) => country.code === phoneCountry)?.name || "Bosna i Hercegovina"}`}
+                  aria-expanded={isCountryMenuOpen}
+                  onClick={() => setIsCountryMenuOpen((open) => !open)}
+                >
+                  <img
+                    className="trial-country-flag"
+                    src={`https://flagcdn.com/w40/${phoneCountry.toLowerCase()}.png`}
+                    alt=""
+                  />
+                  <span>({phoneCountries.find((country) => country.code === phoneCountry)?.dial || "+387"})</span>
+                  <span className="trial-country-chevron">▾</span>
+                </button>
+                {isCountryMenuOpen && (
+                  <div className="trial-country-menu" role="listbox" aria-label="Izaberi državu">
+                    {phoneCountries.map((country) => (
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={phoneCountry === country.code}
+                        key={country.code}
+                        onClick={() => {
+                          setPhoneCountry(country.code);
+                          setIsCountryMenuOpen(false);
+                        }}
+                      >
+                        <img
+                          className="trial-country-flag"
+                          src={`https://flagcdn.com/w40/${country.code.toLowerCase()}.png`}
+                          alt=""
+                        />
+                        <span>{country.name}</span>
+                        <span>({country.dial})</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <input
+                type="tel"
+                placeholder="Broj telefona"
+                value={phone}
+                autoComplete="tel-national"
+                inputMode="tel"
+                onChange={(e) => {
+                  const value = e.target.value.replace(/[^\d+]/g, "");
+                  setPhone(value);
+                }}
+              />
+            </div>
 
 
             <label>
@@ -2101,7 +2200,7 @@ const faqs = [
 
   
   
-<div className="trial-success">
+<div className="trial-success trial-success--animated" role="status" aria-live="polite">
 
   <div className="trial-success-icon">
     ✓

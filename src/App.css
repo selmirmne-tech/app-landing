@@ -3988,7 +3988,7 @@ REDUCED MOTION
   align-items: center;
   justify-content: center;
 
-  padding: 24px;
+  padding: 5vh 24px;
 
   background: rgba(0, 0, 0, 0.72);
 
@@ -4001,17 +4001,19 @@ REDUCED MOTION
 
 .trial-modal {
   position: relative;
+  box-sizing: border-box;
 
   width: min(520px, 100%);
 
-  max-height: calc(100vh - 48px);
+  max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
 
   background: #ffffff;
 
   border-radius: 24px;
 
-  padding: 42px;
+  padding: 26px 34px 22px;
 
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.35);
@@ -4067,9 +4069,9 @@ REDUCED MOTION
 .trial-modal-badge {
   display: inline-flex;
 
-  padding: 7px 12px;
+  padding: 6px 10px;
 
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 
   border-radius: 999px;
 
@@ -4084,10 +4086,10 @@ REDUCED MOTION
 
 
 .trial-modal-top h2 {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
 
-  font-size: 32px;
-  line-height: 1.1;
+  font-size: 27px;
+  line-height: 1.08;
 
   letter-spacing: -0.03em;
 
@@ -4098,8 +4100,8 @@ REDUCED MOTION
 .trial-modal-top p {
   margin: 0;
 
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.45;
 
   color: #666;
 }
@@ -4111,10 +4113,10 @@ REDUCED MOTION
   display: flex;
   flex-direction: column;
 
-  gap: 10px;
+  gap: 7px;
 
-  margin: 26px 0;
-  padding: 18px;
+  margin: 16px 0;
+  padding: 12px 14px;
 
   border-radius: 14px;
 
@@ -4126,9 +4128,9 @@ REDUCED MOTION
   display: flex;
   align-items: center;
 
-  gap: 10px;
+  gap: 8px;
 
-  font-size: 13px;
+  font-size: 12px;
   color: #333;
 }
 
@@ -4138,8 +4140,8 @@ REDUCED MOTION
   align-items: center;
   justify-content: center;
 
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 
   border-radius: 50%;
 
@@ -4163,9 +4165,9 @@ REDUCED MOTION
   display: flex;
   justify-content: space-between;
 
-  margin-bottom: 7px;
+  margin-bottom: 4px;
 
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 
   color: #222;
@@ -4178,13 +4180,100 @@ REDUCED MOTION
 }
 
 
+.trial-phone-field {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.trial-country-picker {
+  position: relative;
+  flex: 0 0 112px;
+}
+
+.trial-country-trigger {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+  border: 1px solid #dedede;
+  border-radius: 11px;
+  background: #fafafa;
+  color: #111;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.trial-country-trigger:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.trial-country-chevron {
+  color: #777;
+  font-size: 12px;
+}
+
+.trial-country-flag {
+  display: block;
+  width: 20px;
+  height: 15px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.trial-country-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 280px;
+  max-width: min(80vw, 320px);
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.trial-country-menu button {
+  width: 100%;
+  min-height: 40px;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.trial-country-menu button:hover,
+.trial-country-menu button[aria-selected="true"] {
+  background: #f3f3f3;
+}
+
+.trial-phone-field input {
+  flex: 1;
+  min-width: 0;
+}
+
 .trial-form input {
   width: 100%;
   box-sizing: border-box;
 
-  height: 52px;
+  height: 44px;
 
-  margin-bottom: 17px;
+  margin-bottom: 10px;
 
   padding: 0 15px;
 
@@ -4195,7 +4284,7 @@ REDUCED MOTION
 
   color: #111;
 
-  font-size: 15px;
+  font-size: 14px;
 
   outline: none;
 
@@ -4215,6 +4304,10 @@ REDUCED MOTION
     0 0 0 3px rgba(0, 0, 0, 0.06);
 }
 
+.trial-phone-field input {
+  margin-bottom: 0;
+}
+
 
 .trial-form input::placeholder {
   color: #aaa;
@@ -4225,7 +4318,7 @@ REDUCED MOTION
 
 .trial-submit {
   width: 100%;
-  height: 54px;
+  height: 46px;
 
   display: flex;
   align-items: center;
@@ -4233,7 +4326,7 @@ REDUCED MOTION
 
   gap: 12px;
 
-  margin-top: 4px;
+  margin-top: 2px;
 
   border: none;
   border-radius: 12px;
@@ -4241,7 +4334,7 @@ REDUCED MOTION
   background: #111;
   color: #fff;
 
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
 
   cursor: pointer;
@@ -4283,7 +4376,7 @@ REDUCED MOTION
 /* NOTE */
 
 .trial-modal-note {
-  margin-top: 16px;
+  margin-top: 10px;
 
   text-align: center;
 
@@ -4373,6 +4466,56 @@ REDUCED MOTION
 }
 
 
+/* SUCCESS REVEAL — additive so the previous styling stays easy to restore */
+.trial-success--animated .trial-success-icon {
+  position: relative;
+  animation: successIconPop 0.7s cubic-bezier(.2, .9, .3, 1.35) both;
+}
+
+.trial-success--animated .trial-success-icon::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 2px solid rgba(17, 17, 17, 0.2);
+  border-radius: 50%;
+  animation: successRingExpand 0.7s ease-out 0.12s both;
+}
+
+.trial-success--animated > :not(.trial-success-icon) {
+  animation: successContentIn 0.45s ease-out both;
+}
+
+.trial-success--animated > :nth-child(2) { animation-delay: 0.12s; }
+.trial-success--animated > :nth-child(3) { animation-delay: 0.2s; }
+.trial-success--animated > :nth-child(4) { animation-delay: 0.28s; }
+.trial-success--animated > :nth-child(5) { animation-delay: 0.36s; }
+.trial-success--animated > :nth-child(6) { animation-delay: 0.44s; }
+
+@keyframes successIconPop {
+  from { opacity: 0; transform: scale(0.45) rotate(-18deg); }
+  70% { opacity: 1; transform: scale(1.12) rotate(4deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes successRingExpand {
+  from { opacity: 0.7; transform: scale(0.65); }
+  to { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes successContentIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trial-success--animated .trial-success-icon,
+  .trial-success--animated .trial-success-icon::after,
+  .trial-success--animated > :not(.trial-success-icon) {
+    animation: none;
+  }
+}
+
+
 /* ANIMATIONS */
 
 @keyframes trialOverlayIn {
@@ -4404,17 +4547,18 @@ REDUCED MOTION
 @media (max-width: 600px) {
 
   .trial-modal-overlay {
-    padding: 14px;
+    padding: 5vh 14px;
   }
 
   .trial-modal {
     width: 100%;
 
-    padding: 30px 22px 24px;
+    padding: 20px 18px 16px;
 
     border-radius: 20px;
 
-    max-height: calc(100vh - 28px);
+    max-height: 90vh;
+    max-height: 90dvh;
   }
 
   .trial-modal-top {
@@ -4422,17 +4566,17 @@ REDUCED MOTION
   }
 
   .trial-modal-top h2 {
-    font-size: 27px;
+    font-size: 23px;
   }
 
   .trial-modal-top p {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .trial-modal-benefits {
-    margin: 22px 0;
+    margin: 14px 0;
 
-    padding: 15px;
+    padding: 11px 12px;
   }
 
   .trial-modal-benefits div {
