@@ -1915,7 +1915,7 @@ const faqs = [
           <div className="contact-field">
             <label>Broj telefona</label>
 
-            <div className="trial-phone-field contact-phone-field">
+            <div className="trial-phone-field contact-phone-field phone-input-group">
               <CountryPicker
                 phoneCountry={phoneCountry}
                 setPhoneCountry={setPhoneCountry}
@@ -2177,7 +2177,7 @@ const faqs = [
               Broj telefona
             </label>
 
-            <div className="trial-phone-field">
+            <div className="trial-phone-field phone-input-group">
               <CountryPicker
                 phoneCountry={phoneCountry}
                 setPhoneCountry={setPhoneCountry}

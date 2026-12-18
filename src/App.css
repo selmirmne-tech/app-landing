@@ -6524,8 +6524,8 @@ REDUCED MOTION
   }
 }
 /* Zajedničko polje za državu i telefon */
-.trial-form .trial-phone-field,
-.contact-form-card .contact-phone-field {
+.trial-form .phone-input-group,
+.contact-form-card .phone-input-group {
   display: flex;
   align-items: stretch;
   gap: 0;
@@ -6537,20 +6537,20 @@ REDUCED MOTION
   background: #fff;
   transition: border-color .2s ease, box-shadow .2s ease;
 }
-.trial-form .trial-phone-field:focus-within,
-.contact-form-card .contact-phone-field:focus-within {
+.trial-form .phone-input-group:focus-within,
+.contact-form-card .phone-input-group:focus-within {
   border-color: #8793a3;
   box-shadow: 0 0 0 3px rgba(71, 85, 105, .10);
 }
-.trial-form .trial-phone-field .trial-country-picker,
-.contact-form-card .contact-phone-field .trial-country-picker {
+.trial-form .phone-input-group .trial-country-picker,
+.contact-form-card .phone-input-group .trial-country-picker {
   position: relative;
   display: flex;
   align-items: center;
   flex: 0 0 auto;
 }
-.trial-form .trial-phone-field .trial-country-trigger,
-.contact-form-card .contact-phone-field .trial-country-trigger {
+.trial-form .phone-input-group .trial-country-trigger,
+.contact-form-card .phone-input-group .trial-country-trigger {
   width: auto;
   height: 30px;
   min-height: 30px;
@@ -6570,15 +6570,15 @@ REDUCED MOTION
   transform: none;
   cursor: pointer;
 }
-.trial-form .trial-phone-field .trial-country-trigger:hover,
-.contact-form-card .contact-phone-field .trial-country-trigger:hover {
+.trial-form .phone-input-group .trial-country-trigger:hover,
+.contact-form-card .phone-input-group .trial-country-trigger:hover {
   background: #f5f7fa;
   transform: none;
 }
-.trial-form .trial-phone-field input,
-.trial-form .trial-phone-field input:focus,
-.contact-form-card .contact-phone-field input,
-.contact-form-card .contact-phone-field input:focus {
+.trial-form .phone-input-group input,
+.trial-form .phone-input-group input:focus,
+.contact-form-card .phone-input-group input,
+.contact-form-card .phone-input-group input:focus {
   flex: 1;
   min-width: 0;
   width: 0;
@@ -6593,9 +6593,10 @@ REDUCED MOTION
   outline: none;
   box-shadow: none;
 }
-.trial-form .trial-phone-field input::placeholder,
-.contact-form-card .contact-phone-field input::placeholder { color: #788393; }
-.contact-form-card .contact-phone-field .trial-country-menu button {
+.trial-form .phone-input-group input::placeholder,
+.contact-form-card .phone-input-group input::placeholder { color: #788393; }
+.trial-form .phone-input-group .trial-country-menu button,
+.contact-form-card .phone-input-group .trial-country-menu button {
   display: grid;
   width: 100%;
   min-height: 40px;
@@ -6608,8 +6609,10 @@ REDUCED MOTION
   font-weight: 500;
   transform: none;
 }
-.contact-form-card .contact-phone-field .trial-country-menu button:hover,
-.contact-form-card .contact-phone-field .trial-country-menu button[aria-selected="true"] {
+.trial-form .phone-input-group .trial-country-menu button:hover,
+.contact-form-card .phone-input-group .trial-country-menu button:hover,
+.trial-form .phone-input-group .trial-country-menu button[aria-selected="true"],
+.contact-form-card .phone-input-group .trial-country-menu button[aria-selected="true"] {
   background: #f1f4f8;
   transform: none;
 }
