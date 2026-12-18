@@ -829,7 +829,7 @@ const faqs = [
     </h1>
 
     <p>
-      Pošaljite fotografiju menija ili cjenovnika. Besplatno unosimo artikle i cijene, podešavamo aplikaciju i obučavamo vašu ekipu. Isprobajte je sedam dana u svom lokalu, bez obaveze nastavka.
+      Besplatno unosimo artikle i cijene, podešavamo aplikaciju i obučavamo vašu ekipu. Isprobajte je sedam dana u svom lokalu, bez obaveze nastavka.
     </p>
 
     <div className="hero-buttons">
