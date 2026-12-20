@@ -5,14 +5,14 @@ import Player from "@vimeo/player";
 import { useNavigate } from "react-router-dom";
 import { ref, push, set } from "firebase/database";
 import { db } from "./firebase";
-import slika1 from "./assets/clients/slika1.webp";
-import slika2 from "./assets/clients/slika2.webp";
-import slika3 from "./assets/clients/slika3.webp";
-import slika4 from "./assets/clients/slika4.webp";
-import slika5 from "./assets/clients/slika5.webp";
-import slika6 from "./assets/clients/slika6.webp";
-import slika7 from "./assets/clients/Slika7.webp";
-import slika8 from "./assets/clients/slika8.webp";
+import slika1 from "./assets/partner-logos/partner-1.webp";
+import slika2 from "./assets/partner-logos/partner-2.webp";
+import slika3 from "./assets/partner-logos/partner-3.webp";
+import slika4 from "./assets/partner-logos/partner-4.webp";
+import slika5 from "./assets/partner-logos/partner-5.webp";
+import slika6 from "./assets/partner-logos/partner-6.webp";
+import slika7 from "./assets/partner-logos/partner-7.webp";
+import slika8 from "./assets/partner-logos/partner-8.webp";
 import preposleImage from "./assets/prePosle.webp";
 import poster from "./assets/IMG_0828.webp";
 import { Analytics } from "@vercel/analytics/react";
@@ -114,6 +114,37 @@ function CountryPicker({ phoneCountry, setPhoneCountry, isCountryMenuOpen, setIs
                   </div>
                 )}
               </div>
+  );
+}
+
+function PartnerLogoRow({ logos, direction, firstIndex }) {
+  return (
+    <div className={`partner-marquee partner-marquee--${direction}`}>
+      <div className="partner-marquee-track">
+        {[0, 1].map((set) => (
+          <div className="partner-marquee-set" key={set} aria-hidden={set === 1 ? true : undefined}>
+            {[0, 1].map((repeat) => (
+              <div className="partner-marquee-group" key={repeat} aria-hidden={repeat === 1 ? true : undefined}>
+                {logos.map((logo, index) => (
+                  <div className="partner-marquee-logo" key={logo}>
+                    <img src={logo} alt={set === 0 && repeat === 0 ? `Klijent ${firstIndex + index + 1}` : ""} />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PartnerLogos() {
+  return (
+    <div className="partner-marquees" aria-label="Logotipi klijenata">
+      <PartnerLogoRow logos={[slika1, slika2, slika3, slika4]} direction="left" firstIndex={0} />
+      <PartnerLogoRow logos={[slika5, slika6, slika7, slika8]} direction="right" firstIndex={4} />
+    </div>
   );
 }
 
@@ -1432,91 +1463,7 @@ const faqs = [
     </p>
 
 
-    {/* ================= LOGOI KLIJENATA ================= */}
-
-<div className="clients-logos">
-
-  <div className="clients-logos-track">
-
-    {/* PRVI SET */}
-    <div className="clients-logos-group">
-
-      <div className="client-logo">
-        <img src={slika1} alt="Klijent 1" />
-      </div>
-
-      <div className="client-logo">
-        <img src={slika2} alt="Klijent 2" />
-      </div>
-
-      <div className="client-logo">
-        <img src={slika3} alt="Klijent 3" />
-      </div>
-
-      <div className="client-logo">
-        <img src={slika4} alt="Klijent 4" />
-      </div>
-
-      <div className="client-logo">
-        <img src={slika5} alt="Klijent 5" />
-      </div>
-
-      <div className="client-logo">
-        <img src={slika6} alt="Klijent 6" />
-      </div>
-	  
-	   <div className="client-logo">
-        <img src={slika7} alt="" />
-      </div>
-	  
-	  <div className="client-logo">
-        <img src={slika8} alt="" />
-      </div>
-
-    </div>
-
-
-    {/* DRUGI IDENTIČAN SET */}
-    <div className="clients-logos-group" aria-hidden="true">
-
-      <div className="client-logo">
-        <img src={slika1} alt="" />
-      </div>
-
-      <div className="client-logo">
-        <img src={slika2} alt="" />
-      </div>
-
-      <div className="client-logo">
-        <img src={slika3} alt="" />
-      </div>
-
-      <div className="client-logo">
-        <img src={slika4} alt="" />
-      </div>
-
-      <div className="client-logo">
-        <img src={slika5} alt="" />
-      </div>
-
-      <div className="client-logo">
-        <img src={slika6} alt="" />
-      </div>
-	  
-	   <div className="client-logo">
-        <img src={slika7} alt="" />
-      </div>
-	  
-	    <div className="client-logo">
-        <img src={slika8} alt="" />
-      </div>
-
-    </div>
-
-  </div>
-
-</div>
-
+    <PartnerLogos />
 
     {/* ================= RECENZIJE ================= */}
 
